@@ -1,0 +1,113 @@
+type WeaponType = 
+ variant {
+   FrostCannon;
+   NovaBurst;
+   PlasmaRifle;
+   ShockBlade;
+   VenomDart;
+ };
+type Timestamp = int;
+type SafeZonePublic = 
+ record {
+   radius: float64;
+   round: nat;
+   roundStartTime: Timestamp;
+ };
+type Position = 
+ record {
+   x: float64;
+   y: float64;
+   z: float64;
+ };
+type PlayerPublic = 
+ record {
+   alive: bool;
+   equippedWeapon: opt WeaponType;
+   health: nat;
+   id: PlayerId;
+   joinedAt: Timestamp;
+   kills: nat;
+   name: text;
+   position: Position;
+ };
+type PlayerId = principal;
+type MatchStatus = 
+ variant {
+   Finished;
+   InProgress;
+   Pending;
+ };
+type LootSpawnPublic = 
+ record {
+   id: nat;
+   item: ItemType;
+   position: Position;
+   taken: bool;
+ };
+type LeaderboardEntry = 
+ record {
+   kills: nat;
+   playerId: PlayerId;
+   playerName: text;
+   rank: nat;
+   survivalTime: int;
+ };
+type ItemType = 
+ variant {
+   Consumable: ConsumableType;
+   Weapon: WeaponType;
+ };
+type GameSnapshot = 
+ record {
+   leaderboard: vec LeaderboardEntry;
+   lootSpawns: vec LootSpawnPublic;
+   players: vec PlayerPublic;
+   safeZone: SafeZonePublic;
+   status: MatchStatus;
+ };
+type ConsumableType = 
+ variant {
+   AdrenalineKit;
+   HealthPack;
+   ShieldCell;
+ };
+type AttackResult = 
+ record {
+   eliminated: bool;
+   newHealth: nat;
+   targetId: PlayerId;
+ };
+service : {
+  /// Attack a target player. Applies weapon damage (default 10 if no weapon).
+  attack: (targetId: PlayerId) -> (variant {
+                                     err: text;
+                                     ok: AttackResult;
+                                   });
+  /// Return the final leaderboard (available once match is finished).
+  getLeaderboard: () -> (vec LeaderboardEntry) query;
+  /// Return the full game snapshot for client polling.
+  getSnapshot: () -> (GameSnapshot) query;
+  /// Join the lobby. Fails if match is full (6 players) or already started.
+  joinLobby: (name: text) -> (variant {
+                                err: text;
+                                ok;
+                              });
+  /// Leave the lobby (only allowed while match is pending).
+  leaveLobby: () -> (variant {
+                       err: text;
+                       ok;
+                     });
+  /// List all players currently in the match/lobby.
+  listPlayers: () -> (vec PlayerPublic) query;
+  /// Pick up a loot item by spawn id. Equips weapon or applies consumable.
+  pickupLoot: (lootId: nat) -> (variant {
+                                  err: text;
+                                  ok;
+                                });
+  /// Reset all state for a new match. Only callable by the canister owner.
+  resetMatch: () -> ();
+  /// Advance the game: update zone timer, apply zone damage, check win condition.
+  tick: () -> ();
+  /// Update the calling player's 3D position.
+  updatePosition: (x: float64, y: float64, z: float64) -> ();
+}

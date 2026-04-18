@@ -1,0 +1,22 @@
+{
+  "overview": "A 6-player real-time 3D battle royale game. Players join a lobby, drop into a 3D arena, collect custom weapons and loot, fight with point-and-click combat, and survive a shrinking safe zone across 3 rounds. Last player standing wins.",
+  "features": [
+    "6-player real-time lobby with auto-start",
+    "3D arena with Three.js and React Three Fiber",
+    "Custom weapons and loot items with stat differences",
+    "Point-and-click combat with instant damage feedback",
+    "3-round shrinking safe zone with outside-zone damage",
+    "Spectator view for eliminated players",
+    "End-match leaderboard with kills and survival time"
+  ],
+  "category": "game",
+  "tags": [
+    "battle-royale",
+    "3d",
+    "multiplayer",
+    "real-time",
+    "game",
+    "three-js"
+  ],
+  "last_updated": "2026-04-18T08:49:21.145Z"
+}

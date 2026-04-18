@@ -1,0 +1,55 @@
+// Version: 1.0.0
+type ConsumableType__169899830 = {#AdrenalineKit; #HealthPack; #ShieldCell};
+type ItemType__863405532 =
+  {#Consumable : ConsumableType__169899830; #Weapon : WeaponType__913865695};
+type LootSpawn__530436335 =
+  {
+    id : Nat;
+    item : ItemType__863405532;
+    position : Position__621500575;
+    var taken : Bool
+  };
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type PlayerId__52807076 = Principal;
+type PlayerId__937634548 = PlayerId__52807076;
+type Player__731866579 =
+  {
+    var alive : Bool;
+    var equippedWeapon : ?WeaponType__913865695;
+    var health : Nat;
+    id : PlayerId__937634548;
+    var joinedAt : Timestamp__93733298;
+    var kills : Nat;
+    name : Text;
+    var position : Position__621500575
+  };
+type Position__317858640 = {x : Float; y : Float; z : Float};
+type Position__621500575 = Position__317858640;
+type Timestamp__301639476 = Int;
+type Timestamp__93733298 = Timestamp__301639476;
+type WeaponType__913865695 =
+  {#FrostCannon; #NovaBurst; #PlasmaRifle; #ShockBlade; #VenomDart};
+actor {
+  stable lootSpawns :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?LootSpawn__530436335]];
+      var elementIndex : Nat__490723111
+    };
+  stable var matchStartTime : Int;
+  stable var matchStatus : {#Finished; #InProgress; #Pending};
+  stable owner : Principal;
+  stable players :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Player__731866579]];
+      var elementIndex : Nat__490723111
+    };
+  stable safeZone :
+    {
+      var radius : Float;
+      var round : Nat;
+      var roundStartTime : Timestamp__93733298
+    }
+};
